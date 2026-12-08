@@ -60,14 +60,14 @@ p { margin: 0; }
 .hero .btn.solid, .contact .btn.solid { background: #fff; border-color: #fff; color: var(--clay-deep); }
 .hero .btn.line:hover, .contact .btn.line:hover { background: #fff; color: var(--clay-deep); }
 .court { max-width: 1400px; margin: clamp(24px, 4vw, 48px) auto 0; }
-.court svg { display: block; width: 100%; height: auto; }
+.court svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .surf { fill: var(--clay-deep); }
 .lines rect, .lines path { fill: none; stroke: #fff; stroke-width: 10; }
 .lines rect { stroke-width: 14; }
 .net path { stroke: #fff; stroke-width: 9; }
 .net circle { fill: #fff; }
 .net-shadow { fill: #000; opacity: .14; transform: translate(14px, 0); }
-.shot { fill: none; stroke: #fff; stroke-width: 5; stroke-dasharray: 4 22; stroke-linecap: round; opacity: .7; }
+.seam { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: .9; }
 .tball { fill: var(--ball); stroke: #a9bc2a; stroke-width: 4; }
 .bshadow { fill: #000; opacity: .2; }
 

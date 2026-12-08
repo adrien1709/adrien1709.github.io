@@ -32,10 +32,30 @@
     setTimeout(() => { copy.textContent = "Copy address"; }, 2200);
   });
 
-  // The ball crosses the court once on load, unless reduced motion is preferred.
+  // The ball follows the mouse (or finger) over the hero, kept inside the court's white lines.
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fly = $("fly");
-  if (!still && fly && fly.beginElement) setTimeout(() => fly.beginElement(), 350);
+  const court = $("court"), ball = $("ball"), hero = $("home");
+  const COURT = { w: 2377, h: 1097 }, R = 30;              // court size in drawing units, ball radius plus its outline
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  let pos = { x: 1990, y: 330 }, target = { ...pos }, frame = 0;
+
+  const draw = () => ball.setAttribute("transform", `translate(${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`);
+  const step = () => {
+    pos.x += (target.x - pos.x) * 0.16;
+    pos.y += (target.y - pos.y) * 0.16;
+    draw();
+    frame = Math.hypot(target.x - pos.x, target.y - pos.y) > 0.5 ? requestAnimationFrame(step) : 0;
+  };
+  const aim = e => {
+    const m = court.getScreenCTM();
+    if (!m) return;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    target = { x: clamp(p.x, R, COURT.w - R), y: clamp(p.y, R, COURT.h - R) };
+    if (still) { pos = { ...target }; draw(); }
+    else { cancelAnimationFrame(frame); frame = requestAnimationFrame(step); }
+  };
+  hero.addEventListener("pointermove", aim);
+  hero.addEventListener("pointerdown", aim);
 
   // Highlight the section in view in the navigation.
   const links = [...document.querySelectorAll(".links a")];
