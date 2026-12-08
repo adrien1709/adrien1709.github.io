@@ -69,7 +69,7 @@ window.UI = (() => {
       ["red", "M430 95 C 400 170, 380 230, 360 300"]
     ];
     const route = "M120 300 L300 120 C 330 180, 380 220, 420 300 L430 95 C 400 170, 380 230, 360 300";
-    return `<svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ski area with coloured runs and a planned route">
+    return `<svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ski area with coloured runs and a planned route">
       <path class="peak far" d="M0 320 L120 150 L200 200 L330 70 L430 150 L520 60 L600 130 V320Z"/>
       <path class="peak" d="M0 320 L90 230 L200 175 L300 115 L360 150 L430 90 L520 170 L600 210 V320Z"/>
       <path class="peak shade" d="M300 115 L360 150 L430 90 L400 320 H300Z"/>
@@ -105,13 +105,14 @@ window.UI = (() => {
     <article class="proj${p.featured ? " feat" : ""}">
       <div class="art art-${esc(p.art)}">${arts[p.art]()}</div>
       <div class="pbody">
-        <p class="ctx">${esc(p.context)}</p>
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.text)}</p>
-        ${p.points ? list(p.points) : ""}
-        ${p.results ? results(p.results) : ""}
-        <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-        ${p.link ? `<a class="plink" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)} <span aria-hidden="true">↗</span></a>` : ""}
+        <div class="pmain">
+          <p class="ctx">${esc(p.context)}</p>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.text)}</p>
+          <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${p.link ? `<a class="plink" href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.label)} <span aria-hidden="true">↗</span></a>` : ""}
+        </div>
+        ${p.points || p.results ? `<div class="pside">${p.points ? list(p.points) : ""}${p.results ? results(p.results) : ""}</div>` : ""}
       </div>
     </article>`;
 

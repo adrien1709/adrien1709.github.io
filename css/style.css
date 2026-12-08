@@ -103,13 +103,14 @@ p { margin: 0; }
 /* Projects: one featured card across the top, the rest in three columns */
 .projs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
 .proj { grid-column: span 2; }
-.proj.feat { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.proj.feat .art { aspect-ratio: auto; min-height: 100%; padding: 0; align-items: end; }
+.proj.feat { grid-column: 1 / -1; }
+.proj.feat .art { aspect-ratio: 9 / 4; max-height: 480px; width: 100%; padding: 0; }
+.proj.feat .pbody { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); }
+.pmain, .pside { display: grid; gap: 10px; align-content: start; }
 .proj.feat .pbody { padding: clamp(24px, 3vw, 40px); }
 .proj.feat h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 800; font-variation-settings: "wdth" 75; }
 .proj .pts { margin-top: 2px; font-size: 15.5px; }
 .art-ski { background: linear-gradient(#1f5f9e, #5d9bd3) !important; }
-.proj.feat .art svg { height: auto; }
 .art-note { background: var(--alt) !important; }
 .art-bracket { background: var(--clay) !important; }
 .art-map { background: var(--ink) !important; }
@@ -176,8 +177,8 @@ p { margin: 0; }
   .projs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proj { grid-column: span 1; }
   .proj:not(.feat):last-child:nth-child(even) { grid-column: 1 / -1; }
-  .proj.feat { grid-template-columns: minmax(0, 1fr); }
-  .proj.feat .art { aspect-ratio: 15 / 8; }
+  .proj.feat .pbody { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .proj.feat .art { aspect-ratio: 2 / 1; }
 }
 @media (max-width: 820px) {
   .two, .hero-text { grid-template-columns: minmax(0, 1fr); }
