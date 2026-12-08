@@ -10,7 +10,8 @@
   fill("jobs", cv.experience.map(ui.job).join(""));
   fill("schools", cv.education.map(ui.school).join(""));
   fill("skill-list", cv.skills.map(ui.skill).join(""));
-  fill("proj-list", cv.projects.map(ui.project).join(""));
+  const ordered = [...cv.projects.filter(p => p.featured), ...cv.projects.filter(p => !p.featured)];
+  fill("proj-list", ordered.map(ui.project).join(""));
 
   // Contact
   const mailto = "mailto:" + cv.email;

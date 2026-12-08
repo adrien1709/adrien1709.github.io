@@ -81,14 +81,20 @@ window.UI = (() => {
   };
 
   // A clinical note being drafted: a page of lines with the next line still being written.
+  // Transcript bubbles on the left become a drafted note on the right, with one fact flagged.
   const note = () => {
-    const widths = [220, 180, 240, 150, 230, 200, 120];
-    const lines = widths.map((w, i) => `<rect class="${i === widths.length - 1 ? "nl draft" : "nl"}" x="70" y="${86 + i * 26}" width="${w}" height="8" rx="4"/>`).join("");
-    return `<svg viewBox="0 0 400 300" role="img" aria-label="A clinical note being drafted">
-      <rect class="page" x="50" y="24" width="300" height="276" rx="10"/>
-      <rect class="nh" x="70" y="46" width="120" height="14" rx="4"/>
-      <path class="cross" d="M318 44v20M308 54h20"/>
-      ${lines}<rect class="caret" x="196" y="240" width="3" height="16"/>
+    const bubbles = [[40, 50, 150, 1], [90, 98, 130, 0], [40, 146, 170, 1], [100, 194, 120, 0]]
+      .map(([x, y, w, doc]) => `<rect class="${doc ? "bub doc" : "bub"}" x="${x}" y="${y}" width="${w}" height="34" rx="17"/>`).join("");
+    const widths = [170, 140, 190, 120, 180, 150, 100];
+    const lines = widths.map((w, i) => `<rect class="${i === 4 ? "nl flag" : "nl"}" x="372" y="${92 + i * 22}" width="${w}" height="8" rx="4"/>`).join("");
+    return `<svg viewBox="0 0 600 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A visit transcript turned into a draft clinical note with one flagged fact">
+      ${bubbles}
+      <path class="arrow" d="M282 135H326M314 123l12 12-12 12"/>
+      <rect class="page" x="350" y="30" width="230" height="230" rx="10"/>
+      <rect class="nh" x="372" y="52" width="96" height="14" rx="4"/>
+      <path class="cross" d="M548 50v18M539 59h18"/>
+      ${lines}
+      <circle class="flagdot" cx="562" cy="184" r="7"/>
     </svg>`;
   };
 

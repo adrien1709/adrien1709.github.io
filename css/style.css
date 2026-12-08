@@ -102,7 +102,7 @@ p { margin: 0; }
 
 /* Projects: one featured card across the top, the rest in three columns */
 .projs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(20px, 3vw, 32px); }
-.proj { grid-column: span 2; }
+.proj { grid-column: span 3; }
 .proj.feat { grid-column: 1 / -1; }
 .proj.feat .art { aspect-ratio: 9 / 4; max-height: 480px; width: 100%; padding: 0; }
 .proj.feat .pbody { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); }
@@ -128,10 +128,12 @@ p { margin: 0; }
 .page { fill: var(--bg); stroke: var(--rule); stroke-width: 2; }
 .nh { fill: var(--ink); }
 .nl { fill: var(--rule); }
-.nl.draft { fill: color-mix(in srgb, var(--clay-ink) 45%, transparent); }
-.caret { fill: var(--clay-ink); animation: blink 1.1s steps(1) infinite; }
+.nl.flag { fill: color-mix(in srgb, var(--clay-ink) 55%, transparent); }
+.flagdot { fill: var(--clay-ink); }
+.bub { fill: var(--bg); stroke: var(--rule); stroke-width: 2; }
+.bub.doc { fill: color-mix(in srgb, var(--clay-ink) 14%, var(--bg)); stroke: none; }
+.arrow { fill: none; stroke: var(--clay-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .cross { stroke: var(--clay-ink); stroke-width: 6; stroke-linecap: round; }
-@keyframes blink { 50% { opacity: 0; } }
 .res { border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; margin-top: 4px; }
 .res-t { font-weight: 600; }
 .bar { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) max-content; gap: 12px; align-items: center; font-size: 14px; }
@@ -176,7 +178,6 @@ p { margin: 0; }
 @media (max-width: 960px) {
   .projs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proj { grid-column: span 1; }
-  .proj:not(.feat):last-child:nth-child(even) { grid-column: 1 / -1; }
   .proj.feat .pbody { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .proj.feat .art { aspect-ratio: 2 / 1; }
 }
@@ -192,7 +193,6 @@ p { margin: 0; }
   .entry, .skill { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 22px 0; }
   .skill { gap: 12px; }
   .projs { grid-template-columns: minmax(0, 1fr); }
-  .proj:not(.feat):last-child:nth-child(even) { grid-column: auto; }
   .bar { grid-template-columns: 7.5em minmax(0, 1fr) max-content; gap: 8px; }
   .board .fact { padding: 18px 16px; }
   .court { margin-inline: -16px; }

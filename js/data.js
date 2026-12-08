@@ -68,6 +68,7 @@ window.CV = {
 
   skills: [
     { group: "Programming", items: ["Python", "Git and GitHub", "Google Colab"] },
+    { group: "AI and data", items: ["Large language models", "Prompt engineering", "Hugging Face Transformers", "LLM evaluation (ROUGE)", "pandas", "Streamlit"] },
     { group: "Algorithms", items: ["Dynamic programming", "Genetic algorithms", "Dijkstra", "Kosaraju", "Greedy heuristics"] },
     { group: "Fields of study", items: ["Computer science", "Artificial intelligence", "Mathematics"] },
     { group: "Languages", items: ["French, fluent", "English, fluent", "Spanish, basic"] },
@@ -105,10 +106,18 @@ window.CV = {
     },
     {
       title: "Clinical Note Drafting Assistant",
-      context: "Prototype",
-      text: "A prototype assistant that drafts clinical notes, built as a Google Colab notebook.",
-      tags: ["Python", "Google Colab", "AI prototype"],
-      link: { href: "https://colab.research.google.com/drive/1GGGYHqRCMpZ8A2nN4nZ8zNN1Vf_6UDLL", label: "Open the prototype" },
+      context: "AI prototype",
+      featured: true,
+      text: "Drafts a clinical note from the transcript of a doctor-patient visit, using the ACI-Bench dataset and Qwen2.5-3B-Instruct, an open-source LLM from Hugging Face. Every note is a draft for a clinician to review, and any fact the assistant cannot find in the conversation is flagged.",
+      points: [
+        "Cleans the visit transcripts and standardizes the note section titles across the dataset.",
+        "Extracts the medical facts of each visit as structured JSON, then writes each section separately from those facts, guided by an example from the training set. Sections with no facts are skipped instead of invented.",
+        "Checks every fact in the draft against the transcript, including doses and measurements, and flags it as unsupported or contradicted.",
+        "Compares two prompt versions on 10 validation visits, then evaluates against a one-prompt baseline on 40 test visits: ROUGE, completeness, fact precision and recall, and generation time.",
+        "Includes a fairness check by patient gender and age, and a Streamlit interface showing the transcript, draft and flagged facts side by side."
+      ],
+      tags: ["Python", "LLMs", "Hugging Face Transformers", "Prompt engineering", "pandas", "Streamlit"],
+      link: { href: "https://colab.research.google.com/drive/1GGGYHqRCMpZ8A2nN4nZ8zNN1Vf_6UDLL", label: "Open the notebook in Colab" },
       art: "note"
     },
     {
