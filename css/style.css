@@ -143,6 +143,40 @@ p { margin: 0; }
 .res-n { font-size: 14px; color: var(--mute); }
 .plink { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--clay-ink); text-decoration: none; border-bottom: 2px solid transparent; }
 .plink:hover { border-color: currentColor; }
+
+/* Hero scoreboard and court play */
+#court { cursor: pointer; }
+.score { margin-top: 24px; max-width: 26em; }
+.score-hint { font-size: 14px; opacity: .9; margin-bottom: 8px; }
+.score dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; background: rgba(0, 0, 0, .22); border-radius: 12px; overflow: hidden; }
+.score dl div { padding: 10px 14px; }
+.score dl div + div { border-left: 1px solid rgba(255, 255, 255, .15); }
+.score dt { font-size: 13px; opacity: .85; }
+.score dd { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 800; font-variation-settings: "wdth" 70; color: var(--ball); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clay-mark { fill: #fff; opacity: .22; animation: markfade 4s ease-in forwards; }
+@keyframes markfade { to { opacity: 0; } }
+
+/* Project drawings in play */
+.skier { fill: #1a1512; stroke: #fff; stroke-width: 3; }
+.slot.r0 { --fo: .22; }
+.slot.r1 { --fo: .42; }
+.slot.r2 { --fo: .62; }
+.slot.win { --fo: 1; }
+.art-bracket.play .slot { fill: #fff; fill-opacity: var(--fo); animation: fillin .35s ease-out both; }
+.art-bracket.play .slot.r1 { animation-delay: .45s; }
+.art-bracket.play .slot.r2 { animation-delay: .9s; }
+.art-bracket.play .slot.win { animation-delay: 1.35s; }
+.art-bracket.play .ball, .art-note.play .flagdot { transform-box: fill-box; transform-origin: center; animation: pop .45s 1.6s both; }
+.art-note.play .flagdot { animation-delay: 2.1s; }
+.art-note.play .bub { animation: rise .4s calc(var(--i) * .15s) both; }
+.art-note.play .arrow { animation: rise .4s .65s both; }
+.art-note.play .nl { transform-box: fill-box; transform-origin: left; animation: grow .35s calc(.9s + var(--i) * .12s) both; }
+.art-note.play .nl.flag { animation: grow .35s calc(.9s + var(--i) * .12s) both, flagon .3s 2s both; }
+@keyframes fillin { from { fill-opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } 60% { transform: scale(1.6); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes flagon { from { fill: var(--rule); } }
 .proj { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--bg); transition: transform .25s ease, border-color .25s; }
 .proj:hover { transform: translateY(-4px); border-color: var(--clay-ink); }
 .art { aspect-ratio: 5 / 3; background: var(--clay); display: grid; place-items: center; padding: 24px; }

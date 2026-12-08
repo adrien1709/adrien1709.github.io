@@ -34,7 +34,7 @@ window.UI = (() => {
       for (let i = 0; i < n; i++) {
         const y = step * i + step / 2;
         const win = c === cols - 1;
-        out += `<rect x="${x}" y="${y - 9}" width="${colW}" height="18" rx="3" class="${win ? "slot win" : "slot"}"/>`;
+        out += `<rect x="${x}" y="${y - 9}" width="${colW}" height="18" rx="3" class="slot r${c}${win ? " win" : ""}"/>`;
         if (c < cols - 1 && i % 2 === 0) {
           const y2 = y + step, xm = x + colW + gap / 2, nx = x + colW + gap;
           out += `<path class="ln" d="M${x + colW} ${y}H${xm}V${y2}H${x + colW}M${xm} ${(y + y2) / 2}H${nx}"/>`;
@@ -68,7 +68,7 @@ window.UI = (() => {
       ["blue", "M420 90 C 450 150, 500 210, 540 300"],
       ["red", "M430 95 C 400 170, 380 230, 360 300"]
     ];
-    const route = "M120 300 L300 120 C 330 180, 380 220, 420 300 L430 95 C 400 170, 380 230, 360 300";
+    const route = "M120 300 L300 120 C 330 180, 380 220, 420 300 L430 95 C 400 170, 380 230, 360 300 C 290 312, 200 312, 120 300";
     return `<svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ski area with coloured runs and a planned route">
       <path class="peak far" d="M0 320 L120 150 L200 200 L330 70 L430 150 L520 60 L600 130 V320Z"/>
       <path class="peak" d="M0 320 L90 230 L200 175 L300 115 L360 150 L430 90 L520 170 L600 210 V320Z"/>
@@ -77,6 +77,7 @@ window.UI = (() => {
       <path class="lift" d="M120 300 L300 120 M420 300 L430 95"/>
       <path class="route" d="${route}"/>
       <circle class="base" cx="120" cy="300" r="8"/>
+      <circle class="skier" cx="120" cy="300" r="9"/>
     </svg>`;
   };
 
@@ -84,9 +85,9 @@ window.UI = (() => {
   // Transcript bubbles on the left become a drafted note on the right, with one fact flagged.
   const note = () => {
     const bubbles = [[40, 50, 150, 1], [90, 98, 130, 0], [40, 146, 170, 1], [100, 194, 120, 0]]
-      .map(([x, y, w, doc]) => `<rect class="${doc ? "bub doc" : "bub"}" x="${x}" y="${y}" width="${w}" height="34" rx="17"/>`).join("");
+      .map(([x, y, w, doc], i) => `<rect class="${doc ? "bub doc" : "bub"}" style="--i:${i}" x="${x}" y="${y}" width="${w}" height="34" rx="17"/>`).join("");
     const widths = [170, 140, 190, 120, 180, 150, 100];
-    const lines = widths.map((w, i) => `<rect class="${i === 4 ? "nl flag" : "nl"}" x="372" y="${92 + i * 22}" width="${w}" height="8" rx="4"/>`).join("");
+    const lines = widths.map((w, i) => `<rect class="${i === 4 ? "nl flag" : "nl"}" style="--i:${i}" x="372" y="${92 + i * 22}" width="${w}" height="8" rx="4"/>`).join("");
     return `<svg viewBox="0 0 600 270" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A visit transcript turned into a draft clinical note with one flagged fact">
       ${bubbles}
       <path class="arrow" d="M282 135H326M314 123l12 12-12 12"/>

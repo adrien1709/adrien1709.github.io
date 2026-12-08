@@ -35,6 +35,14 @@
           <a class="btn line" href="#contact">Get in touch</a>
           <a class="btn line" id="hero-gh" href="#" target="_blank" rel="noopener">GitHub</a>
         </div>
+        <div class="score" aria-live="polite">
+          <p class="score-hint">Move the ball over the net, or click the court to hit a winner.</p>
+          <dl>
+            <div><dt>Shots</dt><dd id="sc-shots">0</dd></div>
+            <div><dt>Points</dt><dd id="sc-points">0–0</dd></div>
+            <div><dt>Games</dt><dd id="sc-games">0</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
     <div class="court" aria-hidden="true">
@@ -57,10 +65,14 @@
             <path d="M1188.5 -40V1137"/>
             <circle cx="1188.5" cy="-40" r="16"/><circle cx="1188.5" cy="1137" r="16"/>
           </g>
+          <g id="marks"></g>
+          <rect id="hitzone" width="2377" height="1097" fill="transparent"/>
           <g id="ball" transform="translate(1990 330)">
-            <ellipse class="bshadow" cx="10" cy="22" rx="30" ry="10"/>
-            <circle class="tball" r="26"/>
-            <path class="seam" d="M-18 -18 C -4 -8, -4 8, -18 18 M18 -18 C 4 -8, 4 8, 18 18"/>
+            <ellipse id="bshadow" class="bshadow" cx="10" cy="22" rx="30" ry="10"/>
+            <g id="bbody">
+              <circle class="tball" r="26"/>
+              <path class="seam" d="M-18 -18 C -4 -8, -4 8, -18 18 M18 -18 C 4 -8, 4 8, 18 18"/>
+            </g>
           </g>
         </g>
       </svg>
