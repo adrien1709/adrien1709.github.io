@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrien Diaz</title>
+<meta name="claude:search" content="A personal portfolio website for a computer science student, with sections for about, experience, education, skills, projects and contact. A clay-court colour band and a drawn tennis court open the page, and experience reads like a tournament draw sheet. Also known as a resume site, CV website or personal homepage.">
+<meta name="description" content="Adrien Diaz, computer science student with a minor in artificial intelligence at Morningside University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="nav" id="top">
+  <a class="mark" href="#home" aria-label="Back to top">AD</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-text">
+      <h1 data-cv="name">Adrien Diaz</h1>
+      <div class="hero-side">
+        <p class="lede">Computer science student at Morningside University, minoring in artificial intelligence. I build things in Python and play on the university tennis team.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn line" href="#contact">Get in touch</a>
+          <a class="btn line" id="hero-gh" href="#" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+    <div class="court" aria-hidden="true">
+      <svg viewBox="0 0 3000 1250" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".14"/>
+            <stop offset="1" stop-color="#000" stop-opacity=".08"/>
+          </linearGradient>
+        </defs>
+        <g transform="translate(311 76)">
+          <rect class="surf" x="-180" y="-60" width="2737" height="1217" rx="10"/>
+          <rect width="2377" height="1097" fill="url(#sun)"/>
+          <g class="lines">
+            <rect width="2377" height="1097"/>
+            <path d="M0 137H2377M0 960H2377M548 137V960M1829 137V960M548 548.5H1829M0 548.5H22M2355 548.5H2377"/>
+          </g>
+          <g class="net">
+            <rect x="1180" y="-40" width="17" height="1177" class="net-shadow"/>
+            <path d="M1188.5 -40V1137"/>
+            <circle cx="1188.5" cy="-40" r="16"/><circle cx="1188.5" cy="1137" r="16"/>
+          </g>
+          <path id="shot" class="shot" d="M120 860 C 600 520, 1200 260, 1990 330"/>
+          <ellipse class="bshadow" cx="2000" cy="352" rx="30" ry="10"/>
+          <circle class="tball" r="26" cx="1990" cy="330">
+            <animateMotion id="fly" dur="1.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 .1 .3 1" path="M-1870 530 C -1390 190, -790 -70, 0 0"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap two">
+      <div>
+        <h2>About</h2>
+        <div class="prose" id="about-text"></div>
+        <p class="interests"><strong>Outside class:</strong> <span id="interests"></span></p>
+      </div>
+      <div class="board" id="facts" aria-label="Key facts"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="sheet" id="jobs"></div>
+    </div>
+  </section>
+
+  <section class="band" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="sheet" id="schools"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills" id="skill-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projs" id="proj-list"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>Contact</h2>
+        <p class="lede">I'm open to internships and projects in software and AI. Email is the best way to reach me.</p>
+      </div>
+      <div class="reach">
+        <a class="mail" id="mail" href="#"></a>
+        <div class="cta">
+          <a class="btn solid" id="mail-btn" href="#">Send an email</a>
+          <button class="btn line" id="copy" type="button">Copy address</button>
+        </div>
+        <a class="gh" id="github" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span id="github-text"></span>
+        </a>
+        <p class="where" id="where"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span id="copyright"></span><a href="#home">Back to top</a></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/components.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
